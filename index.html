@@ -22,21 +22,16 @@
             display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
-            ink: '#11131a',
-            lavender: {
-              50: '#f7f6fd',
-              100: '#efecfb',
-              200: '#e2ddf8',
-              300: '#cbc1f2',
-              400: '#a997ea',
-              500: '#856ee0',
-              600: '#6e52d4',
-            },
+            obsidian: '#0b0c0e',
+            surface: '#121317',
+            surfaceHover: '#17191f',
+            borderDark: '#23252c',
+            limeAccent: '#ccff00',
+            limeHover: '#b8e600',
           },
           boxShadow: {
-            glass: '0 10px 35px -10px rgba(99, 102, 241, 0.12), 0 2px 8px -2px rgba(17, 19, 26, 0.04)',
-            'glass-hover': '0 18px 42px -12px rgba(99, 102, 241, 0.2), 0 4px 12px -2px rgba(17, 19, 26, 0.06)',
-            pill: '0 8px 20px -6px rgba(17, 19, 26, 0.28)',
+            card: '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
+            limeGlow: '0 0 24px -6px rgba(204, 255, 0, 0.35)',
           },
         },
       },
@@ -45,52 +40,43 @@
 
   <style>
     body {
-      background-color: #f3f1fb;
+      background-color: #0b0c0e;
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(196, 181, 253, 0.42) 0%, transparent 42%),
-        radial-gradient(circle at 86% 18%, rgba(165, 180, 252, 0.36) 0%, transparent 44%),
-        radial-gradient(circle at 78% 82%, rgba(216, 180, 254, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 20% 85%, rgba(199, 210, 254, 0.30) 0%, transparent 40%),
-        linear-gradient(135deg, #f8f7fe 0%, #eeecfa 50%, #f5f3fc 100%);
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
       background-attachment: fixed;
-      color: #11131a;
+      color: #f4f4f5;
       overflow-x: hidden;
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.72);
+    .dark-card {
+      background: rgba(18, 19, 23, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #23252c;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .dark-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+    }
+    .dark-card-hover:hover {
+      transform: translateY(-3px);
+      background: rgba(23, 25, 31, 0.95);
+      border-color: rgba(204, 255, 0, 0.35);
+    }
+
+    .dark-sidebar {
+      background: rgba(13, 14, 17, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 10px 35px -10px rgba(99, 102, 241, 0.11), 0 2px 6px -1px rgba(17, 19, 26, 0.03);
+      border-right: 1px solid #23252c;
     }
 
-    .glass-card-hover {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
-    }
-    .glass-card-hover:hover {
-      transform: translateY(-3px);
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 18px 42px -12px rgba(99, 102, 241, 0.18), 0 4px 12px -2px rgba(17, 19, 26, 0.05);
-    }
-
-    .glass-sidebar {
-      background: linear-gradient(180deg, rgba(244, 241, 255, 0.84) 0%, rgba(235, 231, 253, 0.78) 100%);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-right: 1px solid rgba(255, 255, 255, 0.9);
-    }
-
-    .text-gradient-lavender {
-      background: linear-gradient(90deg, #7c6cf6 0%, #637cf6 55%, #9b7bf7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .iridescent-orb {
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(215, 206, 255, 0.55) 45%, rgba(165, 180, 252, 0.28) 100%);
-      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.85), 0 14px 36px rgba(124, 108, 246, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+    .text-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.38);
     }
 
     @keyframes panelFadeIn {
@@ -108,17 +94,16 @@
     }
 
     .nav-btn.active {
-      background: rgba(255, 255, 255, 0.94);
-      color: #11131a;
-      box-shadow: 0 8px 22px -8px rgba(110, 82, 212, 0.22), 0 1px 2px rgba(17, 19, 26, 0.04);
-      border: 1px solid rgba(255, 255, 255, 1);
+      background: rgba(204, 255, 0, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(204, 255, 0, 0.35);
     }
     .nav-btn.active .nav-icon {
-      color: #6e52d4;
+      color: #ccff00;
     }
     .nav-btn.active .nav-badge {
-      background: #efecfb;
-      color: #6e52d4;
+      background: #ccff00;
+      color: #0b0c0e;
     }
 
     ::-webkit-scrollbar {
@@ -126,19 +111,20 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: transparent;
+      background: #0b0c0e;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(133, 110, 224, 0.25);
+      background: #272932;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(133, 110, 224, 0.45);
+      background: #ccff00;
     }
 
     @media print {
       body {
         background: #ffffff !important;
+        color: #11131a !important;
       }
       #sidebar,
       #mobile-backdrop,
@@ -156,118 +142,116 @@
         border: none !important;
         padding: 0 !important;
         background: #ffffff !important;
+        color: #11131a !important;
         max-width: 100% !important;
+      }
+      #resume-sheet * {
+        color: #11131a !important;
+        border-color: #d4d4d8 !important;
       }
     }
   </style>
 </head>
-<body class="font-sans antialiased text-ink min-h-screen selection:bg-lavender-200 selection:text-ink">
+<body class="font-sans antialiased text-zinc-100 min-h-screen selection:bg-limeAccent selection:text-obsidian">
 
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 no-print" aria-hidden="true">
-    <div class="iridescent-orb w-64 h-64 rounded-full absolute -top-16 right-[10%] opacity-60 blur-[1px]"></div>
-    <div class="iridescent-orb w-44 h-44 rounded-full absolute bottom-12 right-[4%] opacity-55"></div>
-    <div class="iridescent-orb w-32 h-32 rounded-full absolute top-[46%] left-[24%] opacity-40"></div>
-  </div>
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
 
-  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-ink/25 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
-
-  <aside id="sidebar" class="glass-sidebar fixed top-0 left-0 z-50 h-screen w-72 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+  <aside id="sidebar" class="dark-sidebar fixed top-0 left-0 z-50 h-screen w-72 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
     <div>
       <div class="flex items-center justify-between mb-7 px-1">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-ink text-white flex items-center justify-center font-display font-extrabold text-sm shadow-pill">
-            AT
+          <div class="w-10 h-10 rounded-xl bg-limeAccent text-obsidian flex items-center justify-center font-display font-extrabold text-sm shadow-limeGlow">
+            &lt;/&gt;
           </div>
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Portfolio</p>
-            <h1 class="font-display font-bold text-base text-ink leading-tight">Abhishek Tomar</h1>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Portfolio</p>
+            <h1 class="font-display font-bold text-base text-white leading-tight">Abhishek Tomar</h1>
           </div>
         </div>
-        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-xl hover:bg-white/70 text-slate-600" aria-label="Close navigation">
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-xl hover:bg-white/10 text-zinc-400" aria-label="Close navigation">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <nav class="space-y-1.5" aria-label="Portfolio sections">
-        <button data-tab="about" onclick="switchTab('about')" class="nav-btn active w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="about" onclick="switchTab('about')" class="nav-btn active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="user-round" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="user-round" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>About Me</span>
           </span>
-          <span class="w-2 h-2 rounded-full bg-emerald-400" title="Available for opportunities"></span>
+          <span class="w-2 h-2 rounded-full bg-limeAccent" title="Available for opportunities"></span>
         </button>
 
-        <button data-tab="education" onclick="switchTab('education')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="education" onclick="switchTab('education')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="graduation-cap" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="graduation-cap" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Education</span>
           </span>
-          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70 text-slate-500">2</span>
+          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">2</span>
         </button>
 
-        <button data-tab="projects" onclick="switchTab('projects')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="projects" onclick="switchTab('projects')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="folder-git-2" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="folder-git-2" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Projects</span>
           </span>
-          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70 text-slate-500">3</span>
+          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">3</span>
         </button>
 
-        <button data-tab="experience" onclick="switchTab('experience')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="experience" onclick="switchTab('experience')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="briefcase" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="briefcase" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Experience</span>
           </span>
-          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70 text-slate-500">2</span>
+          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">2</span>
         </button>
 
-        <button data-tab="achievements" onclick="switchTab('achievements')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="achievements" onclick="switchTab('achievements')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="award" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="award" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Achievements</span>
           </span>
-          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70 text-slate-500">6</span>
+          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">6</span>
         </button>
 
-        <button data-tab="skills" onclick="switchTab('skills')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="skills" onclick="switchTab('skills')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="cpu" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="cpu" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Skills</span>
           </span>
-          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/70 text-slate-500">5</span>
+          <span class="nav-badge text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">5</span>
         </button>
 
-        <button data-tab="resume" onclick="switchTab('resume')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="resume" onclick="switchTab('resume')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="file-text" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="file-text" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Resume</span>
           </span>
-          <span class="nav-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/70 text-slate-500">PDF</span>
+          <span class="nav-badge text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">PDF</span>
         </button>
 
-        <button data-tab="contact" onclick="switchTab('contact')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium text-slate-600 hover:bg-white/60 transition-all border border-transparent">
+        <button data-tab="contact" onclick="switchTab('contact')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-all border border-transparent">
           <span class="flex items-center gap-3">
-            <i data-lucide="mail" class="nav-icon w-4 h-4 text-slate-500"></i>
+            <i data-lucide="mail" class="nav-icon w-4 h-4 text-zinc-500"></i>
             <span>Contact Me</span>
           </span>
         </button>
       </nav>
     </div>
 
-    <div class="glass-card rounded-3xl p-4 mt-6 relative overflow-hidden">
-      <div class="absolute -right-5 -bottom-5 w-20 h-20 rounded-full bg-lavender-300/35 blur-md pointer-events-none"></div>
+    <div class="dark-card rounded-2xl p-4 mt-6 relative overflow-hidden">
       <div class="flex items-center gap-2 mb-1.5">
         <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-limeAccent opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-limeAccent"></span>
         </span>
-        <span class="text-xs font-semibold text-ink">Open to Work</span>
+        <span class="text-xs font-semibold text-white">Available for opportunities</span>
       </div>
-      <p class="text-xs text-slate-500 leading-relaxed mb-3">
+      <p class="text-xs text-zinc-400 leading-relaxed mb-3.5">
         MCA Student @ NIT Agartala seeking SDE, Full-Stack &amp; ML roles.
       </p>
-      <button onclick="switchTab('contact')" class="w-full py-2 px-3 rounded-full bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 shadow-pill">
-        <span>Let's Talk</span>
+      <button onclick="switchTab('contact')" class="w-full py-2.5 px-3 rounded-xl bg-limeAccent text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-limeHover transition-colors flex items-center justify-center gap-1.5 shadow-limeGlow">
+        <span>Hire Me</span>
         <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
       </button>
     </div>
@@ -276,14 +260,14 @@
   <div id="main-wrapper" class="lg:ml-72 min-h-screen flex flex-col">
 
     <header id="top-header" class="sticky top-0 z-30 px-4 sm:px-8 pt-4 pb-2">
-      <div class="glass-card rounded-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div class="dark-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/80 hover:bg-white text-ink shadow-sm" aria-label="Open menu">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-zinc-900 border border-borderDark hover:border-limeAccent/50 text-white" aria-label="Open menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <div>
-            <h2 id="page-title" class="font-display font-bold text-lg sm:text-xl text-ink leading-tight">About Me</h2>
-            <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block">Overview, academic highlights &amp; developer profile</p>
+            <h2 id="page-title" class="font-display font-bold text-lg sm:text-xl text-white leading-tight">About Me</h2>
+            <p id="page-subtitle" class="text-xs text-zinc-400 hidden sm:block">Overview, academic highlights &amp; developer profile</p>
           </div>
         </div>
 
@@ -294,15 +278,15 @@
               type="text"
               placeholder="Search skills, projects..."
               oninput="handleQuickSearch(this.value)"
-              class="w-56 lg:w-64 pl-4 pr-10 py-2 rounded-full bg-white/80 border border-white text-xs sm:text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-400/60 transition-all"
+              class="w-56 lg:w-64 pl-4 pr-10 py-2 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-limeAccent/60 transition-all"
             />
-            <div class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-lavender-500 text-white flex items-center justify-center pointer-events-none">
+            <div class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-limeAccent text-obsidian flex items-center justify-center pointer-events-none">
               <i data-lucide="search" class="w-3.5 h-3.5"></i>
             </div>
-            <div id="search-results" class="hidden absolute right-0 mt-2 w-72 glass-card rounded-2xl p-2 shadow-glass-hover z-50 max-h-72 overflow-y-auto"></div>
+            <div id="search-results" class="hidden absolute right-0 mt-2 w-72 dark-card rounded-2xl p-2 shadow-card z-50 max-h-72 overflow-y-auto"></div>
           </div>
 
-          <button onclick="switchTab('resume')" class="px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-pill shrink-0">
+          <button onclick="switchTab('resume')" class="px-4 py-2 rounded-xl bg-limeAccent text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-limeHover transition-all flex items-center gap-1.5 shadow-limeGlow shrink-0">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">Resume</span>
           </button>
@@ -314,78 +298,81 @@
 
       <section id="tab-about" class="tab-panel panel-animate space-y-6">
 
-        <div class="glass-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
-          <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-lavender-300/30 blur-3xl pointer-events-none"></div>
-
+        <div class="dark-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
           <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 relative z-10">
             <div class="relative shrink-0">
-              <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-tr from-lavender-400 via-white to-indigo-300 shadow-glass">
-                <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-lavender-100 via-white to-indigo-100">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl p-1 bg-gradient-to-tr from-limeAccent/60 via-zinc-700 to-zinc-800 shadow-card">
+                <div class="w-full h-full rounded-xl overflow-hidden bg-obsidian">
                   <img src="./Abhishek.jpg" alt="Abhishek Singh Tomar" class="w-full h-full object-cover" />
                 </div>
               </div>
             </div>
 
             <div class="flex-1 text-center md:text-left">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-white text-xs font-semibold text-lavender-600 mb-3">
-                <span>Hello, I'm</span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian border border-borderDark text-xs font-medium text-zinc-300 mb-4">
+                <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
+                <span>Available for opportunities</span>
               </div>
-              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink tracking-tight">
-                Abhishek Singh Tomar
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Hello, I'm</p>
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-none mt-1">
+                <span class="text-white">ABHISHEK</span>
+                <span class="text-outline ml-2">TOMAR</span>
               </h2>
-              <p class="font-display font-bold text-lg sm:text-xl text-gradient-lavender mt-1">
-                Full-Stack MERN, Java &amp; ML Developer
+              <div class="flex items-center justify-center md:justify-start gap-3 mt-3">
+                <p class="font-display font-bold text-base sm:text-lg text-limeAccent">
+                  Full Stack Developer
+                </p>
+                <span class="hidden sm:inline-block w-10 h-0.5 bg-limeAccent"></span>
+              </div>
+              <p class="text-xs font-semibold text-limeAccent/90 mt-1">
+                ML Enthusiast • Data Analytics • Java &amp; DSA
               </p>
-              <p class="text-sm text-slate-600 leading-relaxed mt-3 max-w-2xl">
-                Master of Computer Applications (MCA) scholar at <strong>NIT Agartala</strong> (CGPA 8.45, AIR 658 in NIMCET). I craft scalable full-stack web applications, solve algorithmic challenges (600+ DSA problems), and extract actionable insights through data analytics and machine learning.
+              <p class="text-sm text-zinc-400 leading-relaxed mt-3 max-w-2xl">
+                Master of Computer Applications (MCA) scholar at <strong class="text-white">NIT Agartala</strong> (CGPA 8.45, AIR 658 in NIMCET). I build modern web applications with the MERN stack while exploring Machine Learning, Data Analytics, and algorithmic problem solving (600+ DSA problems) with Java.
               </p>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5 text-xs sm:text-sm text-slate-600">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5 text-xs sm:text-sm text-zinc-400">
                 <div class="flex items-center justify-center md:justify-start gap-2">
-                  <i data-lucide="map-pin" class="w-4 h-4 text-lavender-500 shrink-0"></i>
+                  <i data-lucide="map-pin" class="w-4 h-4 text-limeAccent shrink-0"></i>
                   <span>NIT Agartala, Tripura, India</span>
                 </div>
                 <div class="flex items-center justify-center md:justify-start gap-2">
-                  <i data-lucide="mail" class="w-4 h-4 text-lavender-500 shrink-0"></i>
-                  <button onclick="copyText('abhishektomar1506@gmail.com', 'Email copied!')" class="hover:text-lavender-600 transition-colors truncate">
+                  <i data-lucide="mail" class="w-4 h-4 text-limeAccent shrink-0"></i>
+                  <button onclick="copyText('abhishektomar1506@gmail.com', 'Email copied!')" class="hover:text-limeAccent transition-colors truncate">
                     abhishektomar1506@gmail.com
                   </button>
                 </div>
                 <div class="flex items-center justify-center md:justify-start gap-2">
-                  <i data-lucide="phone" class="w-4 h-4 text-lavender-500 shrink-0"></i>
-                  <button onclick="copyText('+91-9301693477', 'Phone number copied!')" class="hover:text-lavender-600 transition-colors">
+                  <i data-lucide="phone" class="w-4 h-4 text-limeAccent shrink-0"></i>
+                  <button onclick="copyText('+91-9301693477', 'Phone number copied!')" class="hover:text-limeAccent transition-colors">
                     +91-9301693477
                   </button>
                 </div>
                 <div class="flex items-center justify-center md:justify-start gap-2">
-                  <i data-lucide="graduation-cap" class="w-4 h-4 text-lavender-500 shrink-0"></i>
+                  <i data-lucide="graduation-cap" class="w-4 h-4 text-limeAccent shrink-0"></i>
                   <span>MCA (2025 – 2028) • CGPA 8.45</span>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-6">
-                <button onclick="switchTab('projects')" class="px-5 py-2.5 rounded-full bg-ink text-white text-sm font-semibold hover:bg-slate-800 transition-all flex items-center gap-2 shadow-pill">
-                  <span>View My Work</span>
+                <button onclick="switchTab('contact')" class="px-5 py-2.5 rounded-xl bg-limeAccent text-obsidian text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-limeHover transition-all flex items-center gap-2 shadow-limeGlow">
+                  <span>Hire Me</span>
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </button>
-                <button onclick="switchTab('resume')" class="px-5 py-2.5 rounded-full bg-white/85 hover:bg-white text-ink text-sm font-semibold border border-white shadow-sm transition-all flex items-center gap-2">
-                  <span>View Resume</span>
-                  <i data-lucide="file-text" class="w-4 h-4 text-lavender-600"></i>
+                <button onclick="switchTab('projects')" class="px-5 py-2.5 rounded-xl bg-obsidian hover:bg-zinc-900 text-white text-xs sm:text-sm font-semibold uppercase tracking-wider border border-borderDark hover:border-zinc-500 transition-all flex items-center gap-2">
+                  <span>View Projects</span>
                 </button>
 
                 <div class="flex items-center gap-2 sm:ml-2">
-                  <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" title="GitHub" class="w-10 h-10 rounded-full bg-white/85 hover:bg-lavender-500 hover:text-white text-slate-700 border border-white shadow-sm flex items-center justify-center transition-all">
+                  <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" title="GitHub" class="w-10 h-10 rounded-xl bg-obsidian hover:bg-limeAccent hover:text-obsidian text-zinc-300 border border-borderDark flex items-center justify-center transition-all">
                     <i data-lucide="github" class="w-4 h-4"></i>
                   </a>
-                  <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-10 h-10 rounded-full bg-white/85 hover:bg-lavender-500 hover:text-white text-slate-700 border border-white shadow-sm flex items-center justify-center transition-all">
+                  <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-10 h-10 rounded-xl bg-obsidian hover:bg-limeAccent hover:text-obsidian text-zinc-300 border border-borderDark flex items-center justify-center transition-all">
                     <i data-lucide="linkedin" class="w-4 h-4"></i>
                   </a>
-                  <a href="https://leetcode.com/u/Abhishektomar367/" target="_blank" rel="noopener noreferrer" title="LeetCode" class="w-10 h-10 rounded-full bg-white/85 hover:bg-lavender-500 hover:text-white text-slate-700 border border-white shadow-sm flex items-center justify-center transition-all">
+                  <a href="https://leetcode.com/u/Abhishektomar367/" target="_blank" rel="noopener noreferrer" title="LeetCode" class="w-10 h-10 rounded-xl bg-obsidian hover:bg-limeAccent hover:text-obsidian text-zinc-300 border border-borderDark flex items-center justify-center transition-all">
                     <i data-lucide="code-2" class="w-4 h-4"></i>
                   </a>
-                  <button onclick="switchTab('contact')" title="Contact Me" class="w-10 h-10 rounded-full bg-white/85 hover:bg-lavender-500 hover:text-white text-slate-700 border border-white shadow-sm flex items-center justify-center transition-all">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                  </button>
                 </div>
               </div>
             </div>
@@ -393,128 +380,128 @@
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="glass-card glass-card-hover rounded-3xl p-5">
-            <div class="w-10 h-10 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center mb-3">
+          <div class="dark-card dark-card-hover rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center mb-3">
               <i data-lucide="trophy" class="w-5 h-5"></i>
             </div>
-            <p class="font-display font-extrabold text-2xl text-ink">AIR 658</p>
-            <p class="text-xs text-slate-500 mt-0.5">NIMCET National Rank</p>
+            <p class="font-display font-extrabold text-2xl text-white">AIR 658</p>
+            <p class="text-xs text-zinc-400 mt-0.5">NIMCET National Rank</p>
           </div>
-          <div class="glass-card glass-card-hover rounded-3xl p-5">
-            <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3">
+          <div class="dark-card dark-card-hover rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center mb-3">
               <i data-lucide="code-2" class="w-5 h-5"></i>
             </div>
-            <p class="font-display font-extrabold text-2xl text-ink">600+</p>
-            <p class="text-xs text-slate-500 mt-0.5">DSA Problems Solved</p>
+            <p class="font-display font-extrabold text-2xl text-white">600+</p>
+            <p class="text-xs text-zinc-400 mt-0.5">DSA Problems Solved</p>
           </div>
-          <div class="glass-card glass-card-hover rounded-3xl p-5">
-            <div class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-3">
+          <div class="dark-card dark-card-hover rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center mb-3">
               <i data-lucide="flame" class="w-5 h-5"></i>
             </div>
-            <p class="font-display font-extrabold text-2xl text-ink">1567</p>
-            <p class="text-xs text-slate-500 mt-0.5">LeetCode Rating</p>
+            <p class="font-display font-extrabold text-2xl text-white">1567</p>
+            <p class="text-xs text-zinc-400 mt-0.5">LeetCode Rating</p>
           </div>
-          <div class="glass-card glass-card-hover rounded-3xl p-5">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+          <div class="dark-card dark-card-hover rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center mb-3">
               <i data-lucide="graduation-cap" class="w-5 h-5"></i>
             </div>
-            <p class="font-display font-extrabold text-2xl text-ink">8.45</p>
-            <p class="text-xs text-slate-500 mt-0.5">MCA CGPA @ NIT Agartala</p>
+            <p class="font-display font-extrabold text-2xl text-white">8.45</p>
+            <p class="text-xs text-zinc-400 mt-0.5">MCA CGPA @ NIT Agartala</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 glass-card rounded-[2rem] p-6">
+          <div class="lg:col-span-7 dark-card rounded-3xl p-6">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Core Focus</p>
-                <h3 class="font-display font-bold text-lg text-ink">What I Build</h3>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Core Focus</p>
+                <h3 class="font-display font-bold text-lg text-white">What I Build</h3>
               </div>
-              <button onclick="switchTab('skills')" class="text-xs font-semibold text-lavender-600 hover:underline flex items-center gap-1">
+              <button onclick="switchTab('skills')" class="text-xs font-semibold text-limeAccent hover:underline flex items-center gap-1">
                 <span>All Skills</span>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div class="bg-white/75 border border-white rounded-2xl p-4 hover:shadow-md transition-all">
-                <div class="w-9 h-9 rounded-xl bg-lavender-100 text-lavender-600 flex items-center justify-center mb-3">
+              <div class="bg-obsidian border border-borderDark rounded-2xl p-4 hover:border-limeAccent/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center mb-3">
                   <i data-lucide="layers" class="w-4 h-4"></i>
                 </div>
-                <h4 class="font-display font-bold text-sm text-ink">Full-Stack MERN</h4>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                <h4 class="font-display font-bold text-sm text-white">Full-Stack MERN</h4>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
                   React, Node.js, Express &amp; MongoDB apps with JWT auth and REST APIs.
                 </p>
               </div>
-              <div class="bg-white/75 border border-white rounded-2xl p-4 hover:shadow-md transition-all">
-                <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
+              <div class="bg-obsidian border border-borderDark rounded-2xl p-4 hover:border-limeAccent/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center mb-3">
                   <i data-lucide="terminal" class="w-4 h-4"></i>
                 </div>
-                <h4 class="font-display font-bold text-sm text-ink">Java &amp; DSA</h4>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                <h4 class="font-display font-bold text-sm text-white">Java &amp; DSA</h4>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
                   Strong algorithmic foundations, OOP, DBMS, OS &amp; competitive coding.
                 </p>
               </div>
-              <div class="bg-white/75 border border-white rounded-2xl p-4 hover:shadow-md transition-all">
-                <div class="w-9 h-9 rounded-xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center mb-3">
+              <div class="bg-obsidian border border-borderDark rounded-2xl p-4 hover:border-limeAccent/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center mb-3">
                   <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                 </div>
-                <h4 class="font-display font-bold text-sm text-ink">Data &amp; ML</h4>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                <h4 class="font-display font-bold text-sm text-white">Data &amp; ML</h4>
+                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
                   Python, Pandas, SciPy, Power BI &amp; predictive retention analytics.
                 </p>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-5 glass-card rounded-[2rem] p-6">
+          <div class="lg:col-span-5 dark-card rounded-3xl p-6">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Timeline</p>
-                <h3 class="font-display font-bold text-lg text-ink">Recent Highlights</h3>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Timeline</p>
+                <h3 class="font-display font-bold text-lg text-white">Recent Highlights</h3>
               </div>
-              <button onclick="switchTab('achievements')" class="text-xs font-semibold text-lavender-600 hover:underline flex items-center gap-1">
+              <button onclick="switchTab('achievements')" class="text-xs font-semibold text-limeAccent hover:underline flex items-center gap-1">
                 <span>View All</span>
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
             <div class="space-y-3">
-              <div onclick="switchTab('experience')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl bg-white/70 hover:bg-white transition-colors border border-white">
+              <div onclick="switchTab('experience')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl bg-obsidian hover:border-limeAccent/40 transition-colors border border-borderDark">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-lavender-100 text-lavender-600 flex items-center justify-center shrink-0">
+                  <div class="w-9 h-9 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center shrink-0">
                     <i data-lucide="rocket" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-bold text-ink">WeMakeDevs Hackathons</p>
-                    <p class="text-[11px] text-slate-500">Team Lead &amp; Full-Stack Dev</p>
+                    <p class="text-xs font-bold text-white">WeMakeDevs Hackathons</p>
+                    <p class="text-[11px] text-zinc-400">Team Lead &amp; Full-Stack Dev</p>
                   </div>
                 </div>
-                <span class="text-[11px] font-medium text-slate-400">2026</span>
+                <span class="text-[11px] font-medium text-zinc-500">2026</span>
               </div>
 
-              <div onclick="switchTab('experience')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl bg-white/70 hover:bg-white transition-colors border border-white">
+              <div onclick="switchTab('experience')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl bg-obsidian hover:border-limeAccent/40 transition-colors border border-borderDark">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                  <div class="w-9 h-9 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center shrink-0">
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-bold text-ink">Smart India Hackathon (SIH)</p>
-                    <p class="text-[11px] text-slate-500">Top 50 Teams @ NIT Agartala</p>
+                    <p class="text-xs font-bold text-white">Smart India Hackathon (SIH)</p>
+                    <p class="text-[11px] text-zinc-400">Top 50 Teams @ NIT Agartala</p>
                   </div>
                 </div>
-                <span class="text-[11px] font-medium text-slate-400">2025–26</span>
+                <span class="text-[11px] font-medium text-zinc-500">2025–26</span>
               </div>
 
-              <div onclick="switchTab('achievements')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl bg-white/70 hover:bg-white transition-colors border border-white">
+              <div onclick="switchTab('achievements')" class="cursor-pointer flex items-center justify-between p-3 rounded-2xl bg-obsidian hover:border-limeAccent/40 transition-colors border border-borderDark">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                  <div class="w-9 h-9 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center shrink-0">
                     <i data-lucide="medal" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-bold text-ink">Rank 5 Fresher — CCD Contest</p>
-                    <p class="text-[11px] text-slate-500">NIT Agartala Coding Cell</p>
+                    <p class="text-xs font-bold text-white">Rank 5 Fresher — CCD Contest</p>
+                    <p class="text-[11px] text-zinc-400">NIT Agartala Coding Cell</p>
                   </div>
                 </div>
-                <span class="text-[11px] font-medium text-slate-400">Award</span>
+                <span class="text-[11px] font-medium text-zinc-500">Award</span>
               </div>
             </div>
           </div>
@@ -522,80 +509,80 @@
       </section>
 
       <section id="tab-education" class="tab-panel hidden panel-animate space-y-6">
-        <div class="glass-card rounded-[2rem] p-6 sm:p-8">
+        <div class="dark-card rounded-3xl p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
             <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Academic Journey</p>
-              <h3 class="font-display font-bold text-2xl text-ink">Education</h3>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Academic Journey</p>
+              <h3 class="font-display font-bold text-2xl text-white">Education</h3>
             </div>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lavender-100 text-lavender-600 text-xs font-semibold w-fit">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-limeAccent/10 border border-limeAccent/30 text-limeAccent text-xs font-semibold w-fit">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               NIMCET AIR 658 Admit
             </span>
           </div>
 
-          <div class="relative pl-8 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-lavender-500 before:via-lavender-300 before:to-indigo-200">
+          <div class="relative pl-8 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-limeAccent before:via-zinc-700 before:to-zinc-800">
 
             <div class="relative">
-              <span class="absolute -left-8 sm:-left-10 top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-lavender-500 flex items-center justify-center shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-lavender-500"></span>
+              <span class="absolute -left-8 sm:-left-10 top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-obsidian border-2 border-limeAccent flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-limeAccent"></span>
               </span>
 
-              <div class="bg-white/80 border border-white rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-glass transition-all">
+              <div class="bg-obsidian border border-borderDark rounded-2xl p-5 sm:p-6 hover:border-limeAccent/40 transition-all">
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center shrink-0">
                       <i data-lucide="building-2" class="w-6 h-6"></i>
                     </div>
                     <div>
-                      <h4 class="font-display font-bold text-lg text-ink">National Institute of Technology Agartala</h4>
-                      <p class="text-sm font-semibold text-lavender-600 mt-0.5">Master of Computer Applications (MCA)</p>
-                      <p class="text-xs text-slate-500 mt-1 flex items-center gap-2">
+                      <h4 class="font-display font-bold text-lg text-white">National Institute of Technology Agartala</h4>
+                      <p class="text-sm font-semibold text-limeAccent mt-0.5">Master of Computer Applications (MCA)</p>
+                      <p class="text-xs text-zinc-400 mt-1 flex items-center gap-2">
                         <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
                         <span>2025 – 2028</span>
                       </p>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-lavender-100 text-lavender-600 text-xs font-bold">CGPA: 8.45</span>
-                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Pursuing</span>
+                    <span class="px-3 py-1 rounded-full bg-limeAccent text-obsidian text-xs font-bold">CGPA: 8.45</span>
+                    <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-semibold">Pursuing</span>
                   </div>
                 </div>
-                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                  <span class="text-xs px-3 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-100">Data Structures &amp; Algorithms</span>
-                  <span class="text-xs px-3 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-100">DBMS &amp; OS</span>
-                  <span class="text-xs px-3 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-100">Computer Networks</span>
-                  <span class="text-xs px-3 py-1 rounded-full bg-slate-50 text-slate-600 border border-slate-100">CCD Coding Cell Top 5 Fresher</span>
+                <div class="mt-4 pt-4 border-t border-borderDark flex flex-wrap gap-2">
+                  <span class="text-xs px-3 py-1 rounded-full bg-surface text-zinc-300 border border-borderDark">Data Structures &amp; Algorithms</span>
+                  <span class="text-xs px-3 py-1 rounded-full bg-surface text-zinc-300 border border-borderDark">DBMS &amp; OS</span>
+                  <span class="text-xs px-3 py-1 rounded-full bg-surface text-zinc-300 border border-borderDark">Computer Networks</span>
+                  <span class="text-xs px-3 py-1 rounded-full bg-surface text-zinc-300 border border-borderDark">CCD Coding Cell Top 5 Fresher</span>
                 </div>
               </div>
             </div>
 
             <div class="relative">
-              <span class="absolute -left-8 sm:-left-10 top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white border-2 border-indigo-400 flex items-center justify-center shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+              <span class="absolute -left-8 sm:-left-10 top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-obsidian border-2 border-zinc-600 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
               </span>
 
-              <div class="bg-white/80 border border-white rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-glass transition-all">
+              <div class="bg-obsidian border border-borderDark rounded-2xl p-5 sm:p-6 hover:border-limeAccent/40 transition-all">
                 <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-800 text-zinc-300 border border-borderDark flex items-center justify-center shrink-0">
                       <i data-lucide="book-open" class="w-6 h-6"></i>
                     </div>
                     <div>
-                      <h4 class="font-display font-bold text-lg text-ink">Undergraduate Degree</h4>
-                      <p class="text-sm font-semibold text-indigo-600 mt-0.5">Bachelor of Science (B.Sc.)</p>
-                      <p class="text-xs text-slate-500 mt-1 flex items-center gap-2">
+                      <h4 class="font-display font-bold text-lg text-white">Undergraduate Degree</h4>
+                      <p class="text-sm font-semibold text-zinc-300 mt-0.5">Bachelor of Science (B.Sc.)</p>
+                      <p class="text-xs text-zinc-400 mt-1 flex items-center gap-2">
                         <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
                         <span>2022 – 2025</span>
                       </p>
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">CGPA: 7.00</span>
-                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Completed</span>
+                    <span class="px-3 py-1 rounded-full bg-zinc-800 text-white text-xs font-bold">CGPA: 7.00</span>
+                    <span class="px-3 py-1 rounded-full bg-zinc-900 border border-borderDark text-zinc-400 text-xs font-semibold">Completed</span>
                   </div>
                 </div>
-                <p class="mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p class="mt-4 pt-4 border-t border-borderDark text-xs sm:text-sm text-zinc-400 leading-relaxed">
                   Built strong analytical, mathematical, and programming foundations culminating in securing All India Rank 658 in NIMCET for admission to NIT Agartala.
                 </p>
               </div>
@@ -607,38 +594,38 @@
       <section id="tab-projects" class="tab-panel hidden panel-animate space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Featured Work</p>
-            <h3 class="font-display font-bold text-2xl text-ink">Selected Projects</h3>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Featured Work</p>
+            <h3 class="font-display font-bold text-2xl text-white">Selected Projects</h3>
           </div>
-          <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/85 hover:bg-white text-ink text-xs font-semibold border border-white shadow-sm transition-all inline-flex items-center gap-1.5 w-fit">
-            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-surface hover:border-limeAccent/50 text-white text-xs font-semibold border border-borderDark transition-all inline-flex items-center gap-1.5 w-fit">
+            <i data-lucide="github" class="w-3.5 h-3.5 text-limeAccent"></i>
             <span>View GitHub Profile</span>
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <article class="glass-card glass-card-hover rounded-[2rem] p-6 flex flex-col justify-between">
+          <article class="dark-card dark-card-hover rounded-3xl p-6 flex flex-col justify-between">
             <div>
-              <div class="h-36 rounded-2xl bg-gradient-to-br from-lavender-100 via-white to-indigo-100 border border-white p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
+              <div class="h-36 rounded-2xl bg-obsidian border border-borderDark p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-lavender-600">MERN Full-Stack</span>
-                  <div class="w-8 h-8 rounded-xl bg-white/90 flex items-center justify-center text-lavender-600 shadow-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-limeAccent/10 border border-limeAccent/20 text-[11px] font-semibold text-limeAccent">MERN Full-Stack</span>
+                  <div class="w-8 h-8 rounded-xl bg-surface border border-borderDark flex items-center justify-center text-limeAccent">
                     <i data-lucide="briefcase-business" class="w-4 h-4"></i>
                   </div>
                 </div>
                 <div>
-                  <p class="font-display font-extrabold text-xl text-ink">CampusLink</p>
-                  <p class="text-[11px] text-slate-500">Campus Recruitment Portal</p>
+                  <p class="font-display font-extrabold text-xl text-white">CampusLink</p>
+                  <p class="text-[11px] text-zinc-400">Campus Recruitment Portal</p>
                 </div>
               </div>
 
-              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+              <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
                 <li class="flex items-start gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-lavender-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-limeAccent shrink-0 mt-0.5"></i>
                   <span>Built and deployed a full-stack MERN campus recruitment portal connecting students and recruiters with role-based profiles and job application tracking.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-lavender-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-limeAccent shrink-0 mt-0.5"></i>
                   <span>Engineered RESTful APIs with MongoDB Atlas, structured validation, CORS configuration, and seeded demo data for seamless deployment on Vercel.</span>
                 </li>
               </ul>
@@ -646,18 +633,18 @@
 
             <div>
               <div class="flex flex-wrap gap-1.5 mb-5">
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">React</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Vite</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Node.js</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Express.js</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">MongoDB Atlas</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">React</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Vite</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Node.js</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Express.js</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">MongoDB Atlas</span>
               </div>
-              <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100">
-                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-full bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5">
+              <div class="flex items-center gap-2.5 pt-4 border-t border-borderDark">
+                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-limeAccent text-obsidian text-xs font-bold hover:bg-limeHover transition-colors flex items-center justify-center gap-1.5">
                   <span>Live Demo</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
-                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-full bg-white/90 hover:bg-white text-ink border border-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-obsidian hover:border-zinc-500 text-white border border-borderDark text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
                   <i data-lucide="github" class="w-3.5 h-3.5"></i>
                   <span>GitHub</span>
                 </a>
@@ -665,28 +652,28 @@
             </div>
           </article>
 
-          <article class="glass-card glass-card-hover rounded-[2rem] p-6 flex flex-col justify-between">
+          <article class="dark-card dark-card-hover rounded-3xl p-6 flex flex-col justify-between">
             <div>
-              <div class="h-36 rounded-2xl bg-gradient-to-br from-sky-100 via-white to-lavender-100 border border-white p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
+              <div class="h-36 rounded-2xl bg-obsidian border border-borderDark p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-indigo-600">Productivity Suite</span>
-                  <div class="w-8 h-8 rounded-xl bg-white/90 flex items-center justify-center text-indigo-600 shadow-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-limeAccent/10 border border-limeAccent/20 text-[11px] font-semibold text-limeAccent">Productivity Suite</span>
+                  <div class="w-8 h-8 rounded-xl bg-surface border border-borderDark flex items-center justify-center text-limeAccent">
                     <i data-lucide="timer" class="w-4 h-4"></i>
                   </div>
                 </div>
                 <div>
-                  <p class="font-display font-extrabold text-xl text-ink">Study Buddy</p>
-                  <p class="text-[11px] text-slate-500">Collaborative Focus &amp; Notes App</p>
+                  <p class="font-display font-extrabold text-xl text-white">Study Buddy</p>
+                  <p class="text-[11px] text-zinc-400">Collaborative Focus &amp; Notes App</p>
                 </div>
               </div>
 
-              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+              <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
                 <li class="flex items-start gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-limeAccent shrink-0 mt-0.5"></i>
                   <span>Architected a full-stack student productivity suite featuring collaborative study spaces, focus tracking tools, and custom Pomodoro timers.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-limeAccent shrink-0 mt-0.5"></i>
                   <span>Engineered secure RESTful endpoints with JWT authentication for task scheduling, note persistence, and interactive user state management.</span>
                 </li>
               </ul>
@@ -694,18 +681,18 @@
 
             <div>
               <div class="flex flex-wrap gap-1.5 mb-5">
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">React</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Node.js</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Express.js</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">MongoDB</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Tailwind CSS</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">React</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Node.js</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Express.js</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">MongoDB</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Tailwind CSS</span>
               </div>
-              <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100">
-                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-full bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5">
+              <div class="flex items-center gap-2.5 pt-4 border-t border-borderDark">
+                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-limeAccent text-obsidian text-xs font-bold hover:bg-limeHover transition-colors flex items-center justify-center gap-1.5">
                   <span>Live Demo</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
-                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-full bg-white/90 hover:bg-white text-ink border border-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-obsidian hover:border-zinc-500 text-white border border-borderDark text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
                   <i data-lucide="github" class="w-3.5 h-3.5"></i>
                   <span>GitHub</span>
                 </a>
@@ -713,28 +700,28 @@
             </div>
           </article>
 
-          <article class="glass-card glass-card-hover rounded-[2rem] p-6 flex flex-col justify-between">
+          <article class="dark-card dark-card-hover rounded-3xl p-6 flex flex-col justify-between">
             <div>
-              <div class="h-36 rounded-2xl bg-gradient-to-br from-fuchsia-100 via-white to-lavender-100 border border-white p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
+              <div class="h-36 rounded-2xl bg-obsidian border border-borderDark p-4 flex flex-col justify-between mb-5 relative overflow-hidden">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-purple-600">Data Analytics</span>
-                  <div class="w-8 h-8 rounded-xl bg-white/90 flex items-center justify-center text-purple-600 shadow-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-limeAccent/10 border border-limeAccent/20 text-[11px] font-semibold text-limeAccent">Data Analytics</span>
+                  <div class="w-8 h-8 rounded-xl bg-surface border border-borderDark flex items-center justify-center text-limeAccent">
                     <i data-lucide="activity" class="w-4 h-4"></i>
                   </div>
                 </div>
                 <div>
-                  <p class="font-display font-extrabold text-lg text-ink leading-tight">Telecom Churn &amp; Retention Analytics</p>
-                  <p class="text-[11px] text-slate-500">7,043 Accounts Cohort Analysis</p>
+                  <p class="font-display font-extrabold text-lg text-white leading-tight">Telecom Churn &amp; Retention Analytics</p>
+                  <p class="text-[11px] text-zinc-400">7,043 Accounts Cohort Analysis</p>
                 </div>
               </div>
 
-              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+              <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
                 <li class="flex items-start gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-limeAccent shrink-0 mt-0.5"></i>
                   <span>Conducted end-to-end exploratory data analysis and cohort intelligence across 7,043 telecom accounts to uncover behavioral, contractual, and service drivers of customer attrition.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-500 shrink-0 mt-0.5"></i>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-limeAccent shrink-0 mt-0.5"></i>
                   <span>Applied statistical hypothesis testing (Chi-Square &amp; Two-Sample T-Tests) and generated churn risk heatmaps to deliver actionable retention insights.</span>
                 </li>
               </ul>
@@ -742,14 +729,14 @@
 
             <div>
               <div class="flex flex-wrap gap-1.5 mb-5">
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Python</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">MySQL</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Pandas</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">SciPy</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/90 border border-lavender-100 text-[11px] font-medium text-slate-700">Seaborn</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Python</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">MySQL</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Pandas</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">SciPy</span>
+                <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-[11px] font-medium text-zinc-300">Seaborn</span>
               </div>
-              <div class="flex items-center gap-2.5 pt-4 border-t border-slate-100">
-                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5">
+              <div class="flex items-center gap-2.5 pt-4 border-t border-borderDark">
+                <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-limeAccent text-obsidian text-xs font-bold hover:bg-limeHover transition-colors flex items-center justify-center gap-1.5">
                   <i data-lucide="github" class="w-3.5 h-3.5"></i>
                   <span>View Repository on GitHub</span>
                 </a>
@@ -761,56 +748,56 @@
 
       <section id="tab-experience" class="tab-panel hidden panel-animate space-y-6">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Leadership &amp; Hackathons</p>
-          <h3 class="font-display font-bold text-2xl text-ink">Experience &amp; Leadership</h3>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Leadership &amp; Hackathons</p>
+          <h3 class="font-display font-bold text-2xl text-white">Experience &amp; Leadership</h3>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="glass-card glass-card-hover rounded-[2rem] p-6 sm:p-7">
+          <div class="dark-card dark-card-hover rounded-3xl p-6 sm:p-7">
             <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center shrink-0">
                 <i data-lucide="users" class="w-6 h-6"></i>
               </div>
-              <span class="px-3 py-1 rounded-full bg-lavender-100 text-lavender-600 text-xs font-semibold">2025 – 2026</span>
+              <span class="px-3 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-xs font-semibold">2025 – 2026</span>
             </div>
-            <h4 class="font-display font-bold text-xl text-ink">Smart India Hackathon (SIH)</h4>
-            <p class="text-sm font-semibold text-lavender-600 mt-0.5">Team Lead • Internal Selection (Top 50)</p>
-            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+            <h4 class="font-display font-bold text-xl text-white">Smart India Hackathon (SIH)</h4>
+            <p class="text-sm font-semibold text-limeAccent mt-0.5">Team Lead • Internal Selection (Top 50)</p>
+            <p class="text-xs text-zinc-400 mt-1 flex items-center gap-1.5">
               <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
               <span>NIT Agartala</span>
             </p>
-            <ul class="mt-5 space-y-3 text-sm text-slate-600 leading-relaxed">
+            <ul class="mt-5 space-y-3 text-sm text-zinc-400 leading-relaxed">
               <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-lavender-500 mt-2 shrink-0"></span>
-                <span>Spearheaded a developer team through the institutional round of Smart India Hackathon, securing a position in the <strong>Top 50 teams</strong> across NIT Agartala.</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-limeAccent mt-2 shrink-0"></span>
+                <span>Spearheaded a developer team through the institutional round of Smart India Hackathon, securing a position in the <strong class="text-white">Top 50 teams</strong> across NIT Agartala.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-lavender-500 mt-2 shrink-0"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-limeAccent mt-2 shrink-0"></span>
                 <span>Supervised system design, sprint planning, and architectural integration for a tech solution targeting real-world institutional challenges.</span>
               </li>
             </ul>
           </div>
 
-          <div class="glass-card glass-card-hover rounded-[2rem] p-6 sm:p-7">
+          <div class="dark-card dark-card-hover rounded-3xl p-6 sm:p-7">
             <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center shrink-0">
                 <i data-lucide="git-branch" class="w-6 h-6"></i>
               </div>
-              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 text-xs font-semibold">2026</span>
+              <span class="px-3 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-xs font-semibold">2026</span>
             </div>
-            <h4 class="font-display font-bold text-xl text-ink">WeMakeDevs Hackathons</h4>
-            <p class="text-sm font-semibold text-indigo-600 mt-0.5">Team Lead &amp; Full Stack Developer</p>
-            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+            <h4 class="font-display font-bold text-xl text-white">WeMakeDevs Hackathons</h4>
+            <p class="text-sm font-semibold text-limeAccent mt-0.5">Team Lead &amp; Full Stack Developer</p>
+            <p class="text-xs text-zinc-400 mt-1 flex items-center gap-1.5">
               <i data-lucide="globe" class="w-3.5 h-3.5"></i>
               <span>Remote</span>
             </p>
-            <ul class="mt-5 space-y-3 text-sm text-slate-600 leading-relaxed">
+            <ul class="mt-5 space-y-3 text-sm text-zinc-400 leading-relaxed">
               <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
-                <span>Led multidisciplinary teams across <strong>2 hackathons</strong>, driving idea validation, rapid prototyping, and end-to-end full-stack development within tight deadlines.</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-limeAccent mt-2 shrink-0"></span>
+                <span>Led multidisciplinary teams across <strong class="text-white">2 hackathons</strong>, driving idea validation, rapid prototyping, and end-to-end full-stack development within tight deadlines.</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-limeAccent mt-2 shrink-0"></span>
                 <span>Orchestrated code reviews, Git branch workflows, and API integrations, ensuring timely project deployments and project presentations.</span>
               </li>
             </ul>
@@ -821,93 +808,93 @@
       <section id="tab-achievements" class="tab-panel hidden panel-animate space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Honors &amp; Credentials</p>
-            <h3 class="font-display font-bold text-2xl text-ink">Achievements &amp; Certifications</h3>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Honors &amp; Credentials</p>
+            <h3 class="font-display font-bold text-2xl text-white">Achievements &amp; Certifications</h3>
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button onclick="filterAchievements('all', this)" class="ach-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition-all">All (6)</button>
-            <button onclick="filterAchievements('competitive', this)" class="ach-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/80 text-slate-600 hover:bg-white transition-all">Competitive</button>
-            <button onclick="filterAchievements('hackathon', this)" class="ach-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/80 text-slate-600 hover:bg-white transition-all">Hackathons</button>
-            <button onclick="filterAchievements('certification', this)" class="ach-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/80 text-slate-600 hover:bg-white transition-all">Certifications</button>
+            <button onclick="filterAchievements('all', this)" class="ach-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-limeAccent text-obsidian transition-all">All (6)</button>
+            <button onclick="filterAchievements('competitive', this)" class="ach-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderDark text-zinc-400 hover:text-white transition-all">Competitive</button>
+            <button onclick="filterAchievements('hackathon', this)" class="ach-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderDark text-zinc-400 hover:text-white transition-all">Hackathons</button>
+            <button onclick="filterAchievements('certification', this)" class="ach-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-surface border border-borderDark text-zinc-400 hover:text-white transition-all">Certifications</button>
           </div>
         </div>
 
         <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div data-category="competitive" class="ach-card glass-card glass-card-hover rounded-3xl p-6">
+          <div data-category="competitive" class="ach-card dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="trophy" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-semibold">National Rank</span>
+              <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-[11px] font-semibold">National Rank</span>
             </div>
-            <h4 class="font-display font-bold text-base text-ink">All India Rank 658 — NIMCET</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-white">All India Rank 658 — NIMCET</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
               Secured AIR 658 in the national-level NIMCET examination for Master of Computer Applications (MCA) admission across NITs.
             </p>
           </div>
 
-          <div data-category="competitive" class="ach-card glass-card glass-card-hover rounded-3xl p-6">
+          <div data-category="competitive" class="ach-card dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="code-2" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-lavender-50 text-lavender-600 text-[11px] font-semibold">DSA Mastery</span>
+              <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-[11px] font-semibold">DSA Mastery</span>
             </div>
-            <h4 class="font-display font-bold text-base text-ink">LeetCode 1567 • 600+ Solved</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-white">LeetCode 1567 • 600+ Solved</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
               Achieved a LeetCode rating of 1567 with over 600 algorithmic problems solved across LeetCode and CodeChef platforms.
             </p>
           </div>
 
-          <div data-category="competitive" class="ach-card glass-card glass-card-hover rounded-3xl p-6">
+          <div data-category="competitive" class="ach-card dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="medal" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">NIT Agartala</span>
+              <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-[11px] font-semibold">NIT Agartala</span>
             </div>
-            <h4 class="font-display font-bold text-base text-ink">Rank 5 Fresher — CCD Coding Cell</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-white">Rank 5 Fresher — CCD Coding Cell</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
               Secured Rank 5 as a Fresher in the Center for Career Development (CCD) Coding Cell contest at NIT Agartala.
             </p>
           </div>
 
-          <div data-category="hackathon" class="ach-card glass-card glass-card-hover rounded-3xl p-6">
+          <div data-category="hackathon" class="ach-card dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="sparkles" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-semibold">Hackathon</span>
+              <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-[11px] font-semibold">Hackathon</span>
             </div>
-            <h4 class="font-display font-bold text-base text-ink">Top 50 Teams — SIH Internal</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-white">Top 50 Teams — SIH Internal</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
               Selected among the Top 50 Teams institute-wide in the Smart India Hackathon (SIH) internal screening rounds at NIT Agartala.
             </p>
           </div>
 
-          <div data-category="certification" class="ach-card glass-card glass-card-hover rounded-3xl p-6">
+          <div data-category="certification" class="ach-card dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="badge-check" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold">Certifications</span>
+              <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-[11px] font-semibold">Certifications</span>
             </div>
-            <h4 class="font-display font-bold text-base text-ink">Data Analyst &amp; Python Certified</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-white">Data Analyst &amp; Python Certified</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
               Earned Data Analyst Certification from LinkedIn Learning and Python Certification from Simplilearn.
             </p>
           </div>
 
-          <div data-category="hackathon" class="ach-card glass-card glass-card-hover rounded-3xl p-6">
+          <div data-category="hackathon" class="ach-card dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-2xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="award" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-fuchsia-50 text-fuchsia-700 text-[11px] font-semibold">Showcase</span>
+              <span class="px-2.5 py-1 rounded-full bg-obsidian border border-borderDark text-limeAccent text-[11px] font-semibold">Showcase</span>
             </div>
-            <h4 class="font-display font-bold text-base text-ink">WeMakeDevs Project Showcase</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-white">WeMakeDevs Project Showcase</h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
               Awarded Certificate of Participation and Project Showcase recognition from WeMakeDevs Hackathons.
             </p>
           </div>
@@ -916,110 +903,110 @@
 
       <section id="tab-skills" class="tab-panel hidden panel-animate space-y-6">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Tech Stack &amp; Tools</p>
-          <h3 class="font-display font-bold text-2xl text-ink">Technical Skills</h3>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Tech Stack &amp; Tools</p>
+          <h3 class="font-display font-bold text-2xl text-white">Technical Skills</h3>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="glass-card glass-card-hover rounded-3xl p-6">
+          <div class="dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-2xl bg-lavender-100 text-lavender-600 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="code" class="w-5 h-5"></i>
               </div>
               <div>
-                <h4 class="font-display font-bold text-base text-ink">Languages</h4>
-                <p class="text-xs text-slate-500">Core programming &amp; web languages</p>
+                <h4 class="font-display font-bold text-base text-white">Languages</h4>
+                <p class="text-xs text-zinc-400">Core programming &amp; web languages</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">Java</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">Python</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">JavaScript</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">C++</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">SQL</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">HTML5</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-lavender-100 text-xs font-semibold text-ink shadow-sm">CSS3</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Java</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Python</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">JavaScript</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">C++</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">SQL</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">HTML5</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">CSS3</span>
             </div>
           </div>
 
-          <div class="glass-card glass-card-hover rounded-3xl p-6">
+          <div class="dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="globe" class="w-5 h-5"></i>
               </div>
               <div>
-                <h4 class="font-display font-bold text-base text-ink">Web &amp; Frameworks</h4>
-                <p class="text-xs text-slate-500">Full-stack MERN ecosystem</p>
+                <h4 class="font-display font-bold text-base text-white">Web &amp; Frameworks</h4>
+                <p class="text-xs text-zinc-400">Full-stack MERN ecosystem</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-indigo-100 text-xs font-semibold text-ink shadow-sm">React</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-indigo-100 text-xs font-semibold text-ink shadow-sm">Node.js</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-indigo-100 text-xs font-semibold text-ink shadow-sm">Express.js</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-indigo-100 text-xs font-semibold text-ink shadow-sm">Tailwind CSS</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-indigo-100 text-xs font-semibold text-ink shadow-sm">RESTful APIs</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">React</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Node.js</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Express.js</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Tailwind CSS</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">RESTful APIs</span>
             </div>
           </div>
 
-          <div class="glass-card glass-card-hover rounded-3xl p-6">
+          <div class="dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-2xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="brain-circuit" class="w-5 h-5"></i>
               </div>
               <div>
-                <h4 class="font-display font-bold text-base text-ink">Data Analytics &amp; ML</h4>
-                <p class="text-xs text-slate-500">Statistical analysis, BI &amp; modeling</p>
+                <h4 class="font-display font-bold text-base text-white">Data Analytics &amp; ML</h4>
+                <p class="text-xs text-zinc-400">Statistical analysis, BI &amp; modeling</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">Power BI</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">Pandas</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">NumPy</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">Matplotlib</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">Seaborn</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">Scikit-learn</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-fuchsia-100 text-xs font-semibold text-ink shadow-sm">Machine Learning Fundamentals</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Power BI</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Pandas</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">NumPy</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Matplotlib</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Seaborn</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Scikit-learn</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Machine Learning Fundamentals</span>
             </div>
           </div>
 
-          <div class="glass-card glass-card-hover rounded-3xl p-6">
+          <div class="dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="database" class="w-5 h-5"></i>
               </div>
               <div>
-                <h4 class="font-display font-bold text-base text-ink">Databases &amp; Tools</h4>
-                <p class="text-xs text-slate-500">Storage, version control &amp; dev workflow</p>
+                <h4 class="font-display font-bold text-base text-white">Databases &amp; Tools</h4>
+                <p class="text-xs text-zinc-400">Storage, version control &amp; dev workflow</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">MongoDB</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">MySQL</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">JupyterLab</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">Git</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">GitHub</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">Postman</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">VS Code</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-sky-100 text-xs font-semibold text-ink shadow-sm">XAMPP</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">MongoDB</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">MySQL</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">JupyterLab</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Git</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">GitHub</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Postman</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">VS Code</span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">XAMPP</span>
             </div>
           </div>
 
-          <div class="md:col-span-2 glass-card glass-card-hover rounded-3xl p-6">
+          <div class="md:col-span-2 dark-card dark-card-hover rounded-2xl p-6">
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent border border-limeAccent/20 flex items-center justify-center">
                 <i data-lucide="cpu" class="w-5 h-5"></i>
               </div>
               <div>
-                <h4 class="font-display font-bold text-base text-ink">Core Computer Science Fundamentals</h4>
-                <p class="text-xs text-slate-500">Systems &amp; software engineering foundation</p>
+                <h4 class="font-display font-bold text-base text-white">Core Computer Science Fundamentals</h4>
+                <p class="text-xs text-zinc-400">Systems &amp; software engineering foundation</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <span class="px-4 py-2 rounded-full bg-white/90 border border-emerald-100 text-xs font-semibold text-ink shadow-sm">Data Structures &amp; Algorithms</span>
-              <span class="px-4 py-2 rounded-full bg-white/90 border border-emerald-100 text-xs font-semibold text-ink shadow-sm">Object-Oriented Programming (OOP)</span>
-              <span class="px-4 py-2 rounded-full bg-white/90 border border-emerald-100 text-xs font-semibold text-ink shadow-sm">Database Management Systems (DBMS)</span>
-              <span class="px-4 py-2 rounded-full bg-white/90 border border-emerald-100 text-xs font-semibold text-ink shadow-sm">Operating Systems</span>
-              <span class="px-4 py-2 rounded-full bg-white/90 border border-emerald-100 text-xs font-semibold text-ink shadow-sm">Computer Networks</span>
+              <span class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Data Structures &amp; Algorithms</span>
+              <span class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Object-Oriented Programming (OOP)</span>
+              <span class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Database Management Systems (DBMS)</span>
+              <span class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Operating Systems</span>
+              <span class="px-4 py-2 rounded-xl bg-obsidian border border-borderDark text-xs font-semibold text-zinc-200">Computer Networks</span>
             </div>
           </div>
         </div>
@@ -1028,57 +1015,57 @@
       <section id="tab-resume" class="tab-panel hidden panel-animate space-y-5">
         <div id="resume-toolbar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Curriculum Vitae</p>
-            <h3 class="font-display font-bold text-2xl text-ink">Interactive Resume</h3>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Curriculum Vitae</p>
+            <h3 class="font-display font-bold text-2xl text-white">Interactive Resume</h3>
           </div>
           <div class="flex items-center gap-2.5">
-            <button onclick="copyText('abhishektomar1506@gmail.com', 'Email copied to clipboard!')" class="px-4 py-2 rounded-full bg-white/85 hover:bg-white text-ink text-xs font-semibold border border-white shadow-sm transition-all flex items-center gap-1.5">
-              <i data-lucide="copy" class="w-3.5 h-3.5 text-lavender-600"></i>
+            <button onclick="copyText('abhishektomar1506@gmail.com', 'Email copied to clipboard!')" class="px-4 py-2 rounded-xl bg-surface hover:border-limeAccent/50 text-white text-xs font-semibold border border-borderDark transition-all flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-limeAccent"></i>
               <span>Copy Email</span>
             </button>
-            <button onclick="window.print()" class="px-5 py-2.5 rounded-full bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition-all flex items-center gap-2 shadow-pill">
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-limeAccent text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-limeHover transition-all flex items-center gap-2 shadow-limeGlow">
               <i data-lucide="printer" class="w-4 h-4"></i>
               <span>Print / Save as PDF</span>
             </button>
           </div>
         </div>
 
-        <div id="resume-sheet" class="bg-white/95 backdrop-blur-md rounded-[2rem] border border-white shadow-glass p-6 sm:p-10 max-w-4xl mx-auto text-ink">
-          <div class="text-center border-b border-slate-200 pb-5 mb-6">
-            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink">ABHISHEK SINGH TOMAR</h1>
-            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mt-2 text-xs text-slate-600">
+        <div id="resume-sheet" class="dark-card rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto text-zinc-200">
+          <div class="text-center border-b border-borderDark pb-5 mb-6">
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white">ABHISHEK SINGH TOMAR</h1>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mt-2 text-xs text-zinc-400">
               <span>+91-9301693477</span>
               <span>•</span>
               <span>abhishektomar1506@gmail.com</span>
               <span>•</span>
-              <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="text-lavender-600 hover:underline">GitHub</a>
+              <a href="https://github.com/AbhiDevp151" target="_blank" rel="noopener noreferrer" class="text-limeAccent hover:underline">GitHub</a>
               <span>•</span>
-              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-lavender-600 hover:underline">LinkedIn</a>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-limeAccent hover:underline">LinkedIn</a>
               <span>•</span>
-              <a href="https://leetcode.com/u/Abhishektomar367/" target="_blank" rel="noopener noreferrer" class="text-lavender-600 hover:underline">LeetCode</a>
+              <a href="https://leetcode.com/u/Abhishektomar367/" target="_blank" rel="noopener noreferrer" class="text-limeAccent hover:underline">LeetCode</a>
             </div>
           </div>
 
           <div class="mb-6">
-            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-lavender-600 border-b border-slate-100 pb-1.5 mb-3">Education</h2>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-limeAccent border-b border-borderDark pb-1.5 mb-3">Education</h2>
             <div class="space-y-2.5 text-xs sm:text-sm">
               <div class="flex flex-col sm:flex-row sm:justify-between">
                 <div>
-                  <p class="font-bold text-ink">National Institute of Technology Agartala</p>
-                  <p class="text-slate-600 italic">Master of Computer Applications (MCA)</p>
+                  <p class="font-bold text-white">National Institute of Technology Agartala</p>
+                  <p class="text-zinc-400 italic">Master of Computer Applications (MCA)</p>
                 </div>
-                <div class="sm:text-right text-slate-600">
-                  <p class="font-semibold text-ink">2025 – 2028</p>
+                <div class="sm:text-right text-zinc-400">
+                  <p class="font-semibold text-white">2025 – 2028</p>
                   <p>CGPA: 8.45</p>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:justify-between">
                 <div>
-                  <p class="font-bold text-ink">Undergraduate Degree</p>
-                  <p class="text-slate-600 italic">Bachelor of Science (B.Sc.)</p>
+                  <p class="font-bold text-white">Undergraduate Degree</p>
+                  <p class="text-zinc-400 italic">Bachelor of Science (B.Sc.)</p>
                 </div>
-                <div class="sm:text-right text-slate-600">
-                  <p class="font-semibold text-ink">2022 – 2025</p>
+                <div class="sm:text-right text-zinc-400">
+                  <p class="font-semibold text-white">2022 – 2025</p>
                   <p>CGPA: 7.00</p>
                 </div>
               </div>
@@ -1086,24 +1073,24 @@
           </div>
 
           <div class="mb-6">
-            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-lavender-600 border-b border-slate-100 pb-1.5 mb-3">Experience &amp; Leadership</h2>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-limeAccent border-b border-borderDark pb-1.5 mb-3">Experience &amp; Leadership</h2>
             <div class="space-y-4 text-xs sm:text-sm">
               <div>
                 <div class="flex flex-col sm:flex-row sm:justify-between">
-                  <p class="font-bold text-ink">Smart India Hackathon (SIH) — <span class="font-normal italic text-slate-600">Team Lead, Internal Selection (Top 50)</span></p>
-                  <p class="text-slate-500 text-xs font-medium">2025 – 2026 | NIT Agartala</p>
+                  <p class="font-bold text-white">Smart India Hackathon (SIH) — <span class="font-normal italic text-zinc-400">Team Lead, Internal Selection (Top 50)</span></p>
+                  <p class="text-zinc-500 text-xs font-medium">2025 – 2026 | NIT Agartala</p>
                 </div>
-                <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 text-xs leading-relaxed">
+                <ul class="list-disc pl-5 mt-1.5 space-y-1 text-zinc-400 text-xs leading-relaxed">
                   <li>Spearheaded a developer team through the institutional round of Smart India Hackathon, securing a position in the Top 50 teams across NIT Agartala.</li>
                   <li>Supervised the system design, sprint planning, and architectural integration for a tech solution targeting real-world institutional challenges.</li>
                 </ul>
               </div>
               <div>
                 <div class="flex flex-col sm:flex-row sm:justify-between">
-                  <p class="font-bold text-ink">WeMakeDevs Hackathons — <span class="font-normal italic text-slate-600">Team Lead &amp; Full Stack Developer</span></p>
-                  <p class="text-slate-500 text-xs font-medium">2026 | Remote</p>
+                  <p class="font-bold text-white">WeMakeDevs Hackathons — <span class="font-normal italic text-zinc-400">Team Lead &amp; Full Stack Developer</span></p>
+                  <p class="text-zinc-500 text-xs font-medium">2026 | Remote</p>
                 </div>
-                <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 text-xs leading-relaxed">
+                <ul class="list-disc pl-5 mt-1.5 space-y-1 text-zinc-400 text-xs leading-relaxed">
                   <li>Led multidisciplinary teams across 2 hackathons, driving idea validation, rapid prototyping, and end-to-end full-stack development within tight deadlines.</li>
                   <li>Orchestrated code reviews, Git branch workflows, and API integrations, ensuring timely project deployments and project presentations.</li>
                 </ul>
@@ -1112,25 +1099,25 @@
           </div>
 
           <div class="mb-6">
-            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-lavender-600 border-b border-slate-100 pb-1.5 mb-3">Projects</h2>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-limeAccent border-b border-borderDark pb-1.5 mb-3">Projects</h2>
             <div class="space-y-3.5 text-xs sm:text-sm">
               <div>
-                <p class="font-bold text-ink">CampusLink <span class="font-normal text-slate-500 text-xs">| React, Vite, Node.js, Express.js, MongoDB Atlas</span></p>
-                <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 text-xs leading-relaxed">
+                <p class="font-bold text-white">CampusLink <span class="font-normal text-zinc-400 text-xs">| React, Vite, Node.js, Express.js, MongoDB Atlas</span></p>
+                <ul class="list-disc pl-5 mt-1 space-y-1 text-zinc-400 text-xs leading-relaxed">
                   <li>Built and deployed a full-stack MERN campus recruitment portal connecting students and recruiters with role-based profiles and job application tracking.</li>
                   <li>Engineered RESTful APIs with MongoDB Atlas, structured validation, CORS configuration, and seeded demo data for seamless deployment on Vercel.</li>
                 </ul>
               </div>
               <div>
-                <p class="font-bold text-ink">Study Buddy <span class="font-normal text-slate-500 text-xs">| React, Node.js, Express.js, MongoDB, Tailwind CSS</span></p>
-                <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 text-xs leading-relaxed">
+                <p class="font-bold text-white">Study Buddy <span class="font-normal text-zinc-400 text-xs">| React, Node.js, Express.js, MongoDB, Tailwind CSS</span></p>
+                <ul class="list-disc pl-5 mt-1 space-y-1 text-zinc-400 text-xs leading-relaxed">
                   <li>Architected a full-stack student productivity suite featuring collaborative study spaces, focus tracking tools, and custom Pomodoro timers.</li>
                   <li>Engineered secure RESTful endpoints with JWT authentication for task scheduling, note persistence, and interactive user state management.</li>
                 </ul>
               </div>
               <div>
-                <p class="font-bold text-ink">Telecom Customer Churn &amp; Retention Analytics <span class="font-normal text-slate-500 text-xs">| Python, MySQL, Pandas, SciPy, Seaborn</span></p>
-                <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 text-xs leading-relaxed">
+                <p class="font-bold text-white">Telecom Customer Churn &amp; Retention Analytics <span class="font-normal text-zinc-400 text-xs">| Python, MySQL, Pandas, SciPy, Seaborn</span></p>
+                <ul class="list-disc pl-5 mt-1 space-y-1 text-zinc-400 text-xs leading-relaxed">
                   <li>Conducted end-to-end exploratory data analysis and cohort intelligence across 7,043 telecom accounts to uncover behavioral, contractual, and service drivers of customer attrition.</li>
                   <li>Applied statistical hypothesis testing (Chi-Square and Two-Sample T-Tests) and generated churn risk heatmaps to deliver actionable retention insights.</li>
                 </ul>
@@ -1139,8 +1126,8 @@
           </div>
 
           <div class="mb-6">
-            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-lavender-600 border-b border-slate-100 pb-1.5 mb-3">Achievements &amp; Certifications</h2>
-            <ul class="list-disc pl-5 space-y-1 text-slate-600 text-xs leading-relaxed">
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-limeAccent border-b border-borderDark pb-1.5 mb-3">Achievements &amp; Certifications</h2>
+            <ul class="list-disc pl-5 space-y-1 text-zinc-400 text-xs leading-relaxed">
               <li>Secured All India Rank 658 in the national-level NIMCET examination for MCA admission across NITs.</li>
               <li>Achieved a LeetCode Rating of 1567 with 600+ problems solved across LeetCode and CodeChef platforms.</li>
               <li>Secured Rank 5 as a Fresher in the Center for Career Development (CCD) Coding Cell contest at NIT Agartala.</li>
@@ -1151,97 +1138,95 @@
           </div>
 
           <div>
-            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-lavender-600 border-b border-slate-100 pb-1.5 mb-3">Technical Skills</h2>
-            <div class="space-y-1.5 text-xs text-slate-600 leading-relaxed">
-              <p><strong class="text-ink">Languages:</strong> Java, Python, JavaScript, C++, SQL, HTML5, CSS3</p>
-              <p><strong class="text-ink">Web &amp; Frameworks:</strong> React, Node.js, Express.js, Tailwind CSS, RESTful APIs</p>
-              <p><strong class="text-ink">Data Analytics &amp; ML:</strong> Power BI, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Machine Learning Fundamentals</p>
-              <p><strong class="text-ink">Databases &amp; Tools:</strong> MongoDB, MySQL, JupyterLab, Git, GitHub, Postman, VS Code, XAMPP</p>
-              <p><strong class="text-ink">Core Computer Fundamentals:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks</p>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-limeAccent border-b border-borderDark pb-1.5 mb-3">Technical Skills</h2>
+            <div class="space-y-1.5 text-xs text-zinc-400 leading-relaxed">
+              <p><strong class="text-white">Languages:</strong> Java, Python, JavaScript, C++, SQL, HTML5, CSS3</p>
+              <p><strong class="text-white">Web &amp; Frameworks:</strong> React, Node.js, Express.js, Tailwind CSS, RESTful APIs</p>
+              <p><strong class="text-white">Data Analytics &amp; ML:</strong> Power BI, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Machine Learning Fundamentals</p>
+              <p><strong class="text-white">Databases &amp; Tools:</strong> MongoDB, MySQL, JupyterLab, Git, GitHub, Postman, VS Code, XAMPP</p>
+              <p><strong class="text-white">Core Computer Fundamentals:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), Database Management Systems (DBMS), Operating Systems, Computer Networks</p>
             </div>
           </div>
         </div>
       </section>
 
       <section id="tab-contact" class="tab-panel hidden panel-animate">
-        <div class="glass-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden">
-          <div class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-lavender-300/30 blur-3xl pointer-events-none"></div>
-
+        <div class="dark-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
             <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-widest text-lavender-600">Let's Connect</p>
-                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1 leading-tight">
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-limeAccent">Let's Connect</p>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1 leading-tight">
                   Have a role or project in mind? Let's build something great.
                 </h3>
-                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
                   I'm actively open to Software Engineering internships, Full-Stack MERN collaborations, and Machine Learning / Data Analytics projects.
                 </p>
               </div>
 
               <div class="space-y-3.5">
-                <button onclick="copyText('abhishektomar1506@gmail.com', 'Email copied to clipboard!')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/80 hover:bg-white border border-white transition-all text-left group">
+                <button onclick="copyText('abhishektomar1506@gmail.com', 'Email copied to clipboard!')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-obsidian hover:border-limeAccent/50 border border-borderDark transition-all text-left group">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-lavender-100 text-lavender-600 flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center shrink-0">
                       <i data-lucide="mail" class="w-4 h-4"></i>
                     </div>
                     <div class="min-w-0">
-                      <p class="text-[11px] text-slate-400 font-medium">Email</p>
-                      <p class="text-xs sm:text-sm font-semibold text-ink truncate">abhishektomar1506@gmail.com</p>
+                      <p class="text-[11px] text-zinc-500 font-medium">Email</p>
+                      <p class="text-xs sm:text-sm font-semibold text-white truncate">abhishektomar1506@gmail.com</p>
                     </div>
                   </div>
-                  <i data-lucide="copy" class="w-4 h-4 text-slate-400 group-hover:text-lavender-600 shrink-0"></i>
+                  <i data-lucide="copy" class="w-4 h-4 text-zinc-500 group-hover:text-limeAccent shrink-0"></i>
                 </button>
 
-                <button onclick="copyText('+91-9301693477', 'Phone number copied!')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/80 hover:bg-white border border-white transition-all text-left group">
+                <button onclick="copyText('+91-9301693477', 'Phone number copied!')" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-obsidian hover:border-limeAccent/50 border border-borderDark transition-all text-left group">
                   <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center shrink-0">
                       <i data-lucide="phone" class="w-4 h-4"></i>
                     </div>
                     <div>
-                      <p class="text-[11px] text-slate-400 font-medium">Phone</p>
-                      <p class="text-xs sm:text-sm font-semibold text-ink">+91-9301693477</p>
+                      <p class="text-[11px] text-zinc-500 font-medium">Phone</p>
+                      <p class="text-xs sm:text-sm font-semibold text-white">+91-9301693477</p>
                     </div>
                   </div>
-                  <i data-lucide="copy" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 shrink-0"></i>
+                  <i data-lucide="copy" class="w-4 h-4 text-zinc-500 group-hover:text-limeAccent shrink-0"></i>
                 </button>
 
-                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/80 border border-white">
-                  <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-obsidian border border-borderDark">
+                  <div class="w-10 h-10 rounded-xl bg-limeAccent/10 text-limeAccent flex items-center justify-center shrink-0">
                     <i data-lucide="map-pin" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <p class="text-[11px] text-slate-400 font-medium">Location</p>
-                    <p class="text-xs sm:text-sm font-semibold text-ink">NIT Agartala, Tripura, India</p>
+                    <p class="text-[11px] text-zinc-500 font-medium">Location</p>
+                    <p class="text-xs sm:text-sm font-semibold text-white">NIT Agartala, Tripura, India</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="lg:col-span-7">
-              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white/70 border border-white rounded-3xl p-5 sm:p-7 space-y-4">
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-obsidian border border-borderDark rounded-2xl p-5 sm:p-7 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="contact-name" class="block text-xs font-semibold text-slate-600 mb-1.5">Your Name</label>
-                    <input id="contact-name" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-lavender-100 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-400/60" />
+                    <label for="contact-name" class="block text-xs font-semibold text-zinc-400 mb-1.5">Your Name</label>
+                    <input id="contact-name" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-limeAccent/60" />
                   </div>
                   <div>
-                    <label for="contact-email" class="block text-xs font-semibold text-slate-600 mb-1.5">Your Email</label>
-                    <input id="contact-email" type="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-lavender-100 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-400/60" />
+                    <label for="contact-email" class="block text-xs font-semibold text-zinc-400 mb-1.5">Your Email</label>
+                    <input id="contact-email" type="email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-limeAccent/60" />
                   </div>
                 </div>
 
                 <div>
-                  <label for="contact-subject" class="block text-xs font-semibold text-slate-600 mb-1.5">Subject</label>
-                  <input id="contact-subject" type="text" required placeholder="Internship Opportunity / Project Collaboration" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-lavender-100 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-400/60" />
+                  <label for="contact-subject" class="block text-xs font-semibold text-zinc-400 mb-1.5">Subject</label>
+                  <input id="contact-subject" type="text" required placeholder="Internship Opportunity / Project Collaboration" class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-limeAccent/60" />
                 </div>
 
                 <div>
-                  <label for="contact-message" class="block text-xs font-semibold text-slate-600 mb-1.5">Your Message</label>
-                  <textarea id="contact-message" rows="4" required placeholder="Tell me about your project or role..." class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-lavender-100 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lavender-400/60 resize-none"></textarea>
+                  <label for="contact-message" class="block text-xs font-semibold text-zinc-400 mb-1.5">Your Message</label>
+                  <textarea id="contact-message" rows="4" required placeholder="Tell me about your project or role..." class="w-full px-4 py-3 rounded-xl bg-surface border border-borderDark text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-limeAccent/60 resize-none"></textarea>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-ink text-white text-sm font-semibold hover:bg-slate-800 transition-all flex items-center justify-center gap-2 shadow-pill">
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-limeAccent text-obsidian text-sm font-bold uppercase tracking-wider hover:bg-limeHover transition-all flex items-center justify-center gap-2 shadow-limeGlow">
                   <span>Send Message</span>
                   <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
@@ -1255,11 +1240,11 @@
   </div>
 
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 no-print">
-    <div class="glass-card rounded-full px-5 py-3 flex items-center gap-2.5 shadow-glass-hover border border-lavender-200">
-      <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+    <div class="dark-card rounded-xl px-5 py-3 flex items-center gap-2.5 border border-limeAccent/40 shadow-card">
+      <div class="w-6 h-6 rounded-full bg-limeAccent text-obsidian flex items-center justify-center">
         <i data-lucide="check" class="w-3.5 h-3.5"></i>
       </div>
-      <span id="toast-message" class="text-xs sm:text-sm font-semibold text-ink">Action completed!</span>
+      <span id="toast-message" class="text-xs sm:text-sm font-semibold text-white">Action completed!</span>
     </div>
   </div>
 
@@ -1363,11 +1348,11 @@
 
     function filterAchievements(category, btnEl) {
       document.querySelectorAll('.ach-filter').forEach((btn) => {
-        btn.classList.remove('bg-ink', 'text-white');
-        btn.classList.add('bg-white/80', 'text-slate-600');
+        btn.classList.remove('bg-limeAccent', 'text-obsidian', 'font-bold');
+        btn.classList.add('bg-surface', 'border', 'border-borderDark', 'text-zinc-400', 'font-semibold');
       });
-      btnEl.classList.remove('bg-white/80', 'text-slate-600');
-      btnEl.classList.add('bg-ink', 'text-white');
+      btnEl.classList.remove('bg-surface', 'border', 'border-borderDark', 'text-zinc-400', 'font-semibold');
+      btnEl.classList.add('bg-limeAccent', 'text-obsidian', 'font-bold');
 
       document.querySelectorAll('.ach-card').forEach((card) => {
         const match = category === 'all' || card.dataset.category === category;
@@ -1392,14 +1377,14 @@
       );
 
       if (matches.length === 0) {
-        dropdown.innerHTML = `<p class="text-xs text-slate-500 px-3 py-2.5">No matching items found.</p>`;
+        dropdown.innerHTML = `<p class="text-xs text-zinc-400 px-3 py-2.5">No matching items found.</p>`;
       } else {
         dropdown.innerHTML = matches
           .map(
             (item) => `
-            <button onclick="jumpFromSearch('${item.tab}')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-lavender-50 transition-colors flex items-center justify-between gap-2">
-              <span class="text-xs font-medium text-ink truncate">${item.label}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-lavender-100 text-lavender-600 shrink-0">${item.category}</span>
+            <button onclick="jumpFromSearch('${item.tab}')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 transition-colors flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-white truncate">${item.label}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-limeAccent/15 text-limeAccent shrink-0">${item.category}</span>
             </button>
           `
           )
